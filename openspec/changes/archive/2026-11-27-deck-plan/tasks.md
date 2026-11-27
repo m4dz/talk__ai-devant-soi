@@ -47,5 +47,8 @@
 
 ## 5. Répétition
 
-- [ ] 3.4 Répétition R1, vraie fabrique et vrais modèles : plan approuvé la
+- [x] 3.4 Répétition R1, vraie fabrique et vrais modèles : plan approuvé la
       veille affiché au lancement ; relire la slide sur projecteur.
+      Fait le 2026-11-25 (R1) : plan de 6 lignes affiché sous le bouton, sans
+      « … ». La relecture sur projecteur passe au change `reprise-rechargement`
+      (R2).
