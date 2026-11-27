@@ -23,8 +23,10 @@
       (embarqué à zéro). Vérifié 2026-11-10 (faux serveur + Playwright) :
       relance suivie sur le run 2 et son chapitre lu ; échec double → embarqué,
       pas de 3ᵉ POST ; serveur coupé → embarqué.
-- [ ] 3.3 Contre la fabrique locale (répétition R1) : chapitre distant lu.
-      **Reste ouverte** : aucun run avec les vrais modèles (Ollama occupé).
+- [x] 3.3 Contre la fabrique locale (répétition R1) : chapitre distant lu.
+      Fait le 2026-11-25 avec les vrais modèles (R1, fabrique
+      `experiments/runs/20261125-r1/`) : deux runs lancés depuis le deck, chapitre
+      distant et audio lus. Avant cela :
       Fait le 2026-11-19 contre le vrai serveur de la fabrique
       (`factory.api.server` de `main` 8835d1c, non modifié), servi en
       processus avec les doublures des tests de la fabrique (`tests/fakes` :

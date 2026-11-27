@@ -84,6 +84,19 @@ export function start(durationSeconds: number, nowMs: number): void {
   session.plan = null
 }
 
+/**
+ * Reprend une session après un rechargement de la page. Le décompte repart de
+ * l'horloge murale (temps écoulé depuis `startedAtMs`), pas de la durée
+ * initiale : la salle voit le même temps qu'avant le rechargement. Comme
+ * `start`, sans effet si une session tourne déjà.
+ */
+export function resume(startedAtMs: number, durationSeconds: number, nowMs: number): void {
+  if (session.running) return
+  start(durationSeconds, startedAtMs)
+  session.remaining = Math.max(
+    0, durationSeconds - Math.floor((nowMs - startedAtMs) / 1000))
+}
+
 /** Réinitialise la session (arrête tout, remet à idle). */
 export function reset(): void {
   stopTicker()
