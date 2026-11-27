@@ -3,9 +3,11 @@ import {
   applyStatus,
   elapsedSeconds,
   pushNotes,
+  resume,
   session,
   setPlan,
   setStep,
+  startTicker,
   BASCULE,
   FIN_AUDIO,
   type Chapter,
@@ -95,6 +97,22 @@ let graceLeft = 0
 let fallbackArmed = false
 let harvesting = false
 let blobUrl: string | null = null
+
+// Le run suivi survit à un rechargement de la page. R1 (2026-11-25) : la
+// session ne vivait que dans la page, un rechargement laissait la lecture sur
+// « le chapitre s'écrit… » sans décompte pour poser le repli. `sessionStorage`
+// et non `localStorage` : propre à l'onglet, il ne ressuscite pas dans le talk
+// le run d'une répétition faite dans un autre onglet. Au-delà de
+// `SAVED_RUN_MAX_LATE_S` après le zéro, le run gardé est oublié.
+const SAVED_RUN_KEY = 'gen-run'
+const SAVED_RUN_MAX_LATE_S = 15 * 60
+
+interface SavedRun {
+  runId: string
+  startedAt: number
+  duration: number
+  retryConsumed: boolean
+}
 
 function clearMockTimers(): void {
   mockTimers.forEach(clearTimeout)
@@ -226,7 +244,60 @@ async function launch(): Promise<boolean> {
   const id = data?.run_id
   if (typeof id !== 'string' || !id) return false
   runId = id
+  saveRun()
   return true
+}
+
+/** Garde le run suivi pour un rechargement. Stockage indisponible → rien :
+ *  le deck se comporte comme avant, sans reprise. */
+function saveRun(): void {
+  if (!runId || session.startedAt === null) return
+  const saved: SavedRun = {
+    runId, startedAt: session.startedAt, duration: session.duration, retryConsumed,
+  }
+  try {
+    sessionStorage.setItem(SAVED_RUN_KEY, JSON.stringify(saved))
+  } catch { /* silencieux */ }
+}
+
+function forgetRun(): void {
+  try {
+    sessionStorage.removeItem(SAVED_RUN_KEY)
+  } catch { /* silencieux */ }
+}
+
+/**
+ * Au chargement du module : reprend le run gardé par cet onglet. Décompte
+ * recalé sur l'horloge murale, sondage, flux et plan rouverts comme au
+ * lancement. Déjà à zéro → le repli se pose (dernière chance distante
+ * d'abord), comme à zéro du décompte. Un run inconnu de la machine (serveur
+ * redémarré) finit dans le repli par la voie ordinaire : flux en échec, filet
+ * du zéro.
+ */
+function resumeSavedRun(): void {
+  if (USE_MOCK) return
+  let saved: SavedRun | null = null
+  try {
+    saved = JSON.parse(sessionStorage.getItem(SAVED_RUN_KEY) ?? 'null')
+  } catch { /* illisible : rien à reprendre */ }
+  if (!saved || typeof saved.runId !== 'string'
+    || typeof saved.startedAt !== 'number' || typeof saved.duration !== 'number') return
+  const now = Date.now()
+  if ((now - saved.startedAt) / 1000 > saved.duration + SAVED_RUN_MAX_LATE_S) {
+    forgetRun()
+    return
+  }
+  runId = saved.runId
+  retryConsumed = saved.retryConsumed === true
+  resume(saved.startedAt, saved.duration, now)
+  startTicker()
+  if (session.remaining === 0) {
+    void materializeFallback(true)
+    return
+  }
+  startPolling()
+  openStream()
+  void loadPlan(runId)
 }
 
 /**
@@ -345,6 +416,9 @@ async function materializeFallback(tryRemoteFirst = false): Promise<void> {
   }
   revokeBlob()
   void showPlanCopy()
+  // L'étape de la machine ne décrit plus rien : sans ça, la pilule du bas
+  // restait sur « 00:00 Écriture » à côté du chapitre embarqué (R1).
+  setStep('')
   applyStatus('ready', await loadFallbackChapter())
 }
 
@@ -618,8 +692,11 @@ export function stop(): void {
   revokeBlob()
   harvesting = false
   runId = null
+  forgetRun()
   streamFailures = 0
   retryConsumed = false
   graceLeft = 0
   fallbackArmed = false
 }
+
+resumeSavedRun()

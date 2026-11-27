@@ -317,6 +317,11 @@ Principes d'implémentation :
   de la même source — une voix qui ne dit pas ce qui est à l'écran serait
   pire que le repli complet. Raccourci opérateur `Ctrl+Alt+F` pour forcer
   le repli à la main.
+- **Un rechargement reprend le run** (change `reprise-rechargement`) : le
+  run suivi est gardé dans le `sessionStorage` de l'onglet ; recharger reprend
+  le même décompte et le même run, ou pose le chapitre si le zéro est passé.
+  **Une répétition neuve se fait dans un nouvel onglet** : recharger celui
+  d'une répétition la reprend (jusqu'à 15 min après son zéro).
 - **Le repli s'arme sans se montrer** : un échec en début de talk ne fait
   pas passer le compte à rebours en « chapitre prêt » pendant vingt-cinq
   minutes ; le chapitre embarqué se matérialise à zéro du décompte, ou à
