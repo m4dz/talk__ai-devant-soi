@@ -113,11 +113,11 @@ verdict: 'Lint de style ✓'
 
 <!-- GESTE 1 — MALLEY, l'artefact. DIPTYQUE-GRILLE : les deux extraits empilés
      à gauche (auteur au-dessus, machine en dessous), la grille de lint tout au
-     vert à droite. La même grille valide les deux — un seul est vivant. Verbatims
-     figés (design.md § Diptyque Malley) : auteur = style-auteur.md:134 (Étalon 2) ;
-     machine = run C1 resserré aux phrases vertes. Grille = bloc mécanique tout au
-     vert, retours de run réels (grille-lint-chapitre-7.md, run CH7 — mécanique
-     6/6 ✓). -->
+     vert à droite. La même grille valide les deux — un seul est vivant. Auteur =
+     style-auteur.md:134 (Étalon 2). Machine = fabrique actuelle, run R1
+     20261125-233650-ch07-anniversaire (entrée 2, verbatim). Grille = les 6
+     contrôles mécaniques AUTO de `factory eval grid` (grid.analyze), passés sur
+     ce chapitre et sur les 4 autres de R1 / correctifs du 27/11 : 6/6 ✓. -->
 
 ::auteur::
 
@@ -129,9 +129,9 @@ verdict: 'Lint de style ✓'
 
 ::machine::
 
-> J'ai décidé de vérifier par moi-même. Dans la cuisine silencieuse,
-> l'égouttoir était là, deux assiettes s'y trouvaient bien. Je les ai comptées
-> à nouveau : deux.
+> Les couverts sont là, alignés sur l’égouttoir. Deux cuillères en inox,
+> immobiles. L’une contre l’autre, tournées vers la lumière. Pas de marques,
+> pas de traces.
 
 ::grille::
 
@@ -215,26 +215,29 @@ class: artefact-slide pulp-bg
 
 <!-- GESTE 2 — MAQUET, l'artefact. La MATIÈRE écrite à la main : largeur (12
      fichiers) + profondeur (le lexique du métier documenté). Barres = blocs █,
-     rappel de la jauge `balance` des case-cards. Rendu figé (design.md §
-     Maquet). Réconcilier la mise en page au filage. -->
+     rappel de la jauge `balance` des case-cards. Arbre = bible/ de la fabrique
+     actuelle (wc -l hors generated/, 28/11) : profond/ est lu par le code
+     (état narratif, mouvements) mais exclu de l'index (pare-feu de
+     retrieval/indexer.py). Zoom = profond/lexique-correction.md §A. -->
 
 <div class="maquet">
 
 <div class="maquet__arbre">
 <p class="maquet__label">Bible/ écrite main</p>
 <pre>
-fiche-judith.md              ████████████  200
-chronologie-partie-double.md ██████████    166
-style-auteur.md              █████████     152
-lexique-correction.md        █████          89
-citations-cahier.md          █████          87
-_scene-test-style.md         █████          87
-objets.md                    █████          78
-verite-de-surface.md         █████          76
-_template.md                 ████           71
-fiche-romane.md              ███            55
-fiche-therapeute.md          ██             35
-mouvements-chapitres.md      ██             35
+fiche-judith.md                    ████████████  200
+style-auteur.md                    █████████     152
+scenes/_scene-test-style.md        █████          87
+surface/objets.md                  █████          78
+surface/verite-de-surface.md       █████          76
+characters/principals/_template.md ████           71
+profond/ <span class="maquet__note">— hors index</span>
+  chronologie-partie-double.md     ██████████    166
+  lexique-correction.md            █████          89
+  citations-cahier.md              █████          87
+  fiche-romane.md                  ███            55
+  mouvements-chapitres.md          ██             35
+  fiche-therapeute.md              ██             35
 </pre>
 <p class="maquet__total">12 fichiers · 1131 lignes</p>
 </div>
@@ -259,6 +262,7 @@ mouvements-chapitres.md      ██             35
 .artefact-slide .maquet { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-lg); align-items: start; }
 .artefact-slide .maquet__label { font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-xs); }
 .artefact-slide .maquet__arbre pre { font-family: var(--font-mono, monospace); font-size: 12px; line-height: 1.3; color: var(--color-ink); margin: 0; white-space: pre; }
+.artefact-slide .maquet__note { color: var(--color-muted); font-family: var(--font-body); }
 .artefact-slide .maquet__total { margin-top: var(--space-xs); font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); text-align: right; }
 .artefact-slide .maquet__zoom ul { list-style: none; padding: 0; margin: 0; font-size: var(--text-sm); line-height: 1.35; }
 .artefact-slide .maquet__zoom li { border-left: 3px solid var(--color-rule); padding-left: var(--space-sm); margin-bottom: 3px; }
@@ -302,7 +306,7 @@ génère. Le générateur, c'est le livre. L'exécutant, c'est le lecteur.
 - Queneau n'a écrit aucun poème : il a écrit le générateur. L'exécutant, c'est le lecteur.
 - la France les met au programme ; personne n'exige de les bannir des prix.
 
-← la matière    → le DAG (la machine que j'ai écrite)
+← la matière    → le DAG (la machine que j'ai écrite, poste par poste)
 
 ⚠ SORTIR le livre, manipuler les bandelettes face salle (main libre). Reposer.
 -->
@@ -310,56 +314,90 @@ génère. Le générateur, c'est le livre. L'exécutant, c'est le lecteur.
 ---
 layout: default
 class: artefact-slide pulp-bg
+clicks: 1
 ---
 
-<!-- GESTE 3 — QUENEAU, l'artefact. Le DAG LangGraph glosé : un ATELIER avec
-     des postes et une BOUCLE de reprise (héros, en rouge). Le nombre de nœuds
-     est l'argument. Rendu figé (design.md § DAG Queneau). SVG statique inline,
-     pas de Mermaid, pas de composant. Mise au propre visuelle au filage. -->
+<!-- GESTE 3 — QUENEAU, l'artefact. Le graphe LangGraph de la fabrique ACTUELLE
+     (src/factory/pipeline/graph.py, build du StateGraph), en langue d'auteur :
+     un ATELIER de postes, une BOUCLE de reprise par entrée (héros, en rouge),
+     deux ARRÊTS ✋ où la machine m'attend (les deux interrupt() : valider le
+     plan, choisir un brouillon), et la reprise du run de scène juste après
+     VALIDER (« la veille | ce soir »). Les deux preflights sont masqués.
+     Correspondances : MATIÈRE = narrative_state (+ bible en RAG) ; VALIDER =
+     leader ; CHOISIR = prep_pick (la veille seulement) ; ÉLAGUER = assemble ;
+     GESTES = place_gestures ; VOIX = render (TTS).
+     Chaque poste né d'une leçon porte la vignette de sa figure : Maquet sur
+     MATIÈRE, Queneau sur ÉCRIRE, Malley sur les contrôles (CORRIGER,
+     COHÉRENCE), Gary/Ajar sur VOIX. Lish (RELIRE) n'est pas encore présenté :
+     au clic, sa vignette s'allume et les autres s'éteignent → slide suivante.
+     SVG statique inline, pas de Mermaid, pas de composant. -->
 
-<div class="dag">
+<div class="dag" :class="{ 'dag--lish': $clicks >= 1 }">
 <p class="dag__label">Une orchestration</p>
-<svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphe d'orchestration LangGraph">
+<svg viewBox="0 0 940 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphe d'orchestration LangGraph de la fabrique">
   <defs>
     <marker id="ah" markerWidth="11" markerHeight="11" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="var(--color-ink)"/></marker>
-    <marker id="ahr" markerWidth="11" markerHeight="11" refX="7" refY="5" orient="101" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="var(--color-accent)"/></marker>
+    <marker id="ahr" markerWidth="11" markerHeight="11" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="var(--color-accent)"/></marker>
+    <clipPath id="dag-rond" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
   </defs>
 
-  <!-- boucle de reprise : glisse -> write -->
-  <path d="M 604 96 C 604 30, 254 30, 254 96" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahr)"/>
-  <text x="429" y="22" text-anchor="middle" class="dag__loop">recommence si ça casse</text>
+  <!-- la veille | ce soir : le run de scène reprend juste après VALIDER -->
+  <line x1="420" y1="104" x2="420" y2="212" class="dag__cut"/>
+  <text x="410" y="100" text-anchor="end" class="dag__when">la veille</text>
+  <text x="430" y="100" class="dag__when">ce soir</text>
 
-  <!-- best-of-N sur ÉCRIRE -->
-  <path d="M 236 142 C 224 186, 284 186, 272 144" fill="none" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <text x="254" y="206" text-anchor="middle" class="dag__note">N essais, le meilleur gagne</text>
+  <!-- boucle de reprise : GLISSER -> ÉCRIRE, une fois par entrée -->
+  <path d="M 796 150 C 796 66, 506 66, 506 148" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahr)"/>
+  <text x="651" y="70" text-anchor="middle" class="dag__loop">entrée suivante</text>
 
-  <g class="dag__node"><rect x="20" y="96" width="128" height="46" rx="6"/><text x="84" y="125">PLAN</text></g>
-  <g class="dag__node"><rect x="190" y="96" width="128" height="46" rx="6"/><text x="254" y="125">ÉCRIRE</text></g>
-  <g class="dag__node"><rect x="360" y="96" width="128" height="46" rx="6"/><text x="424" y="125">ACCUMULER</text></g>
-  <g class="dag__node"><rect x="540" y="96" width="128" height="46" rx="6"/><text x="604" y="125">GLISSER</text></g>
-  <g class="dag__node"><rect x="720" y="96" width="128" height="46" rx="6"/><text x="784" y="125">RELIRE</text></g>
+  <!-- rangée haute -->
+  <g class="dag__node"><rect x="10" y="150" width="112" height="44" rx="6"/><text x="66" y="177">MATIÈRE</text></g>
+  <g class="dag__node"><rect x="150" y="150" width="112" height="44" rx="6"/><text x="206" y="177">PLAN</text></g>
+  <g class="dag__node dag__node--stop"><rect x="290" y="150" width="112" height="44" rx="6"/><text x="346" y="177">✋ VALIDER</text></g>
+  <g class="dag__node"><rect x="450" y="150" width="112" height="44" rx="6"/><text x="506" y="170">ÉCRIRE</text><text x="506" y="186" class="dag__sub">N tirages</text></g>
+  <g class="dag__node"><rect x="600" y="150" width="112" height="44" rx="6"/><text x="656" y="177">ACCUMULER</text></g>
+  <g class="dag__node"><rect x="740" y="150" width="112" height="44" rx="6"/><text x="796" y="177">GLISSER</text></g>
 
-  <g class="dag__node"><rect x="720" y="256" width="128" height="46" rx="6"/><text x="784" y="285">CORRIGER</text></g>
-  <g class="dag__node"><rect x="540" y="256" width="128" height="46" rx="6"/><text x="604" y="285">ASSEMBLER</text></g>
-  <g class="dag__node"><rect x="360" y="256" width="128" height="46" rx="6"/><text x="424" y="285">GESTES</text></g>
-  <g class="dag__node"><rect x="180" y="256" width="128" height="46" rx="6"/><text x="244" y="285">COHÉRENCE</text></g>
+  <!-- détour de la veille : je choisis un des brouillons -->
+  <g class="dag__node dag__node--stop"><rect x="525" y="220" width="112" height="38" rx="6"/><text x="581" y="244">✋ CHOISIR</text></g>
+  <path d="M 520 194 L 556 220" class="dag__edge dag__edge--veille" marker-end="url(#ah)"/>
+  <path d="M 606 220 L 642 194" class="dag__edge dag__edge--veille" marker-end="url(#ah)"/>
 
-  <line x1="148" y1="119" x2="190" y2="119" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="318" y1="119" x2="360" y2="119" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="488" y1="119" x2="540" y2="119" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="668" y1="119" x2="720" y2="119" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="784" y1="142" x2="784" y2="256" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="720" y1="279" x2="668" y2="279" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="540" y1="279" x2="488" y2="279" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="360" y1="279" x2="308" y2="279" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <line x1="180" y1="279" x2="114" y2="279" stroke="var(--color-ink)" stroke-width="2" marker-end="url(#ah)"/>
-  <text x="94" y="286" text-anchor="middle" class="dag__end">✓</text>
+  <!-- rangée basse, de droite à gauche -->
+  <g class="dag__node"><rect x="740" y="300" width="112" height="44" rx="6"/><text x="796" y="327">RELIRE</text></g>
+  <g class="dag__node"><rect x="600" y="300" width="112" height="44" rx="6"/><text x="656" y="327">CORRIGER</text></g>
+  <g class="dag__node"><rect x="450" y="300" width="112" height="44" rx="6"/><text x="506" y="327">ÉLAGUER</text></g>
+  <g class="dag__node"><rect x="290" y="300" width="112" height="44" rx="6"/><text x="346" y="327">GESTES</text></g>
+  <g class="dag__node"><rect x="150" y="300" width="112" height="44" rx="6"/><text x="206" y="327">COHÉRENCE</text></g>
+  <g class="dag__node"><rect x="10" y="300" width="112" height="44" rx="6"/><text x="66" y="327">VOIX</text></g>
+
+  <line x1="122" y1="172" x2="150" y2="172" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="262" y1="172" x2="290" y2="172" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="402" y1="172" x2="450" y2="172" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="562" y1="172" x2="600" y2="172" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="712" y1="172" x2="740" y2="172" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="852" y1="172" x2="900" y2="172" class="dag__edge"/>
+  <path d="M 900 172 L 900 322 L 852 322" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="740" y1="322" x2="712" y2="322" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="600" y1="322" x2="562" y2="322" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="450" y1="322" x2="402" y2="322" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="290" y1="322" x2="262" y2="322" class="dag__edge" marker-end="url(#ah)"/>
+  <line x1="150" y1="322" x2="122" y2="322" class="dag__edge" marker-end="url(#ah)"/>
+  <text x="66" y="366" text-anchor="middle" class="dag__end">✓</text>
+
+  <!-- vignettes : la figure qui a mené au poste (coin haut-gauche) -->
+  <g class="dag__thumb"><circle cx="12" cy="138" r="23"/><image href="/images/cas-01-dumas-maquet-s500.png" x="-9" y="117" width="42" height="42" preserveAspectRatio="xMidYMin slice" clip-path="url(#dag-rond)"/></g>
+  <g class="dag__thumb"><circle cx="452" cy="138" r="23"/><image href="/images/cas-05-oulipo-s46.png" x="431" y="117" width="42" height="42" preserveAspectRatio="xMidYMin slice" clip-path="url(#dag-rond)"/></g>
+  <g class="dag__thumb"><circle cx="602" cy="288" r="23"/><image href="/images/cas-04-ern-malley-s45.png" x="581" y="267" width="42" height="42" preserveAspectRatio="xMidYMin slice" clip-path="url(#dag-rond)"/></g>
+  <g class="dag__thumb"><circle cx="152" cy="288" r="23"/><image href="/images/cas-04-ern-malley-s45.png" x="131" y="267" width="42" height="42" preserveAspectRatio="xMidYMin slice" clip-path="url(#dag-rond)"/></g>
+  <g class="dag__thumb"><circle cx="12" cy="288" r="23"/><image href="/images/coldopen-02-presence-s801.png" x="-9" y="267" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#dag-rond)"/></g>
+  <g class="dag__thumb dag__thumb--lish"><circle cx="742" cy="288" r="23"/><image href="/images/cas-02-carver-lish-s43.png" x="721" y="267" width="42" height="42" preserveAspectRatio="xMidYMin slice" clip-path="url(#dag-rond)"/></g>
 </svg>
 
 <div class="dag__inset">
 
 ```python
-g.add_conditional_edges("glisse", route_after_write, ["write", "review"])
+g.add_conditional_edges("drift", route_after_write, ["write", "review"])
 ```
 
 </div>
@@ -368,25 +406,40 @@ g.add_conditional_edges("glisse", route_after_write, ["write", "review"])
 
 <style>
 .artefact-slide .dag__label { font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-xs); }
-.artefact-slide .dag svg { width: 100%; height: auto; max-height: 330px; }
+.artefact-slide .dag svg { width: 100%; height: auto; max-height: 340px; overflow: visible; }
 .artefact-slide .dag__node rect { fill: color-mix(in srgb, var(--color-ink) 5%, transparent); stroke: var(--color-ink); stroke-width: 1.5; }
 .artefact-slide .dag__node text { font-family: var(--font-body); font-size: 15px; text-anchor: middle; fill: var(--color-ink); }
+.artefact-slide .dag__node--stop rect { stroke-dasharray: 5 3; }
+.artefact-slide .dag__node .dag__sub { font-size: 11px; fill: var(--color-muted); }
+.artefact-slide .dag__edge { fill: none; stroke: var(--color-ink); stroke-width: 2; }
+.artefact-slide .dag__edge--veille { stroke-dasharray: 5 3; }
+.artefact-slide .dag__cut { stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.artefact-slide .dag__when { font-family: var(--font-body); font-size: 12px; fill: var(--color-muted); letter-spacing: 0.06em; text-transform: uppercase; }
 .artefact-slide .dag__loop { font-family: var(--font-body); font-size: 13px; fill: var(--color-accent); letter-spacing: 0.04em; }
-.artefact-slide .dag__note { font-family: var(--font-body); font-size: 12px; fill: var(--color-muted); }
 .artefact-slide .dag__end { font-size: 22px; fill: var(--color-accent); }
 .artefact-slide .dag__inset { margin-top: var(--space-xs); font-size: var(--text-sm); }
+/* Vignettes : passe-partout crème comme PulpFigure, posées sur le coin du poste. */
+.artefact-slide .dag__thumb { transform-box: fill-box; transform-origin: center; transition: transform 0.4s ease, opacity 0.4s ease; }
+.artefact-slide .dag__thumb circle { fill: var(--pulp-mat); stroke: var(--color-ink); stroke-width: 1.5; }
+/* Clic : Lish s'allume (le prochain geste), les autres s'effacent. */
+.artefact-slide .dag--lish .dag__thumb { opacity: 0.3; }
+.artefact-slide .dag--lish .dag__thumb--lish { opacity: 1; transform: translateY(-14px) scale(1.5); }
+.artefact-slide .dag--lish .dag__thumb--lish circle { stroke: var(--color-accent); stroke-width: 2; }
 </style>
 
 <!--
-**j'ai écrit l'atelier, pas le chapitre.**
+**j'ai écrit l'atelier, pas le chapitre. Et chaque poste vient d'une leçon.**
 
-- un atelier avec des postes : plan → écrire → relire → corriger → assembler.
-- surtout : la boucle rouge — quand ça casse, ça recommence, tout seul.
-- une seule ligne de code fait cette boucle.
+- un atelier avec des postes : matière → plan → écrire → relire → corriger → élaguer → gestes → voix.
+- la boucle rouge : une entrée après l'autre, ça recommence tout seul.
+- les ✋ : là où la machine m'attend. La veille, je valide le plan et je choisis un brouillon ; ce soir, elle reprend seule après moi.
+- les vignettes : Maquet sur la matière, Queneau sur l'écriture, Malley sur les contrôles (la grille ne lit pas), Gary/Ajar sur la voix.
+- une seule ligne de code fait la boucle.
+- [clic] et celui-là, je ne vous l'ai pas encore présenté. (Lish, sur RELIRE.)
 
-← Queneau (la figure)    → Carver
+← Queneau (la figure)    → Carver (Lish allumé)
 
-⚠ pointer la boucle rouge. Comme Queneau : la machine, pas les poèmes.
+⚠ pointer la boucle rouge, puis les ✋. Comme Queneau : la machine, pas les poèmes. Le clic Lish fait la transition, ne pas l'expliquer.
 -->
 
 ---
@@ -414,36 +467,51 @@ de refermer.
 - prouvé depuis 2007 (deux versions publiées côte à côte).
 - Lish n'a rien ajouté. Il a coupé.
 
-← le DAG    → les interdits (la qualité par retrait)
+← le DAG (Lish allumé)    → les interdits (la qualité par retrait)
 
 ⚠ pose le geste du retrait avant l'artefact et le seuil.
 -->
 
 ---
-layout: piece-a-conviction
-intitule: Fiche de style — les interdits
-commentaire: ''
+layout: default
+class: artefact-slide pulp-bg
+clicks: 1
 ---
 
-<!-- GESTE 4 — CARVER, l'artefact. Render A : la liste des interdits RAYÉE
-     ROUGE (le crayon de Lish). Verbatim de style-auteur.md:103. Le style
-     défini par soustraction. -->
+<!-- GESTE 4 — CARVER, l'artefact. Une PAGE DE CORRECTION : 8 des 14 interdits
+     de style-auteur.md:103-120 (fiche actuelle), dont les deux que la spec du
+     ch. 7 tient en véto (nom propre, tentative de contact). La page arrive
+     propre ; au clic, le crayon de Lish passe : rayure à main levée (v-mark),
+     et dans la marge le motif, comme une correctrice.
+     Le style défini par soustraction. -->
+
+<p class="interdits__label">Fiche de style — les interdits</p>
 
 <div class="interdits">
-<p><span class="raye">un mélange de X et de Y</span></p>
-<p><span class="raye">une part de moi</span></p>
-<p><span class="raye">c'est alors que je compris</span></p>
-<p><span class="raye">indicible, ténèbres insondables</span></p>
-<p><span class="raye">ce que j'ai vu alors m'a glacée</span> <em>émotion annoncée</em></p>
-<p><span class="raye">perplexe, songeuse, inquiète</span> <em>état mental nommé</em></p>
-<p><span class="raye">hurla violemment</span> <em>adverbe redondant</em></p>
-<p><span class="raye">toute phrase qui résout le doute</span></p>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">un mélange de X et de Y</span></div>
+<div v-click="1" class="interdits__marge">tic d'IA</div>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">une part de moi</span></div>
+<div v-click="1" class="interdits__marge">tic d'IA</div>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">indicible, ténèbres insondables</span></div>
+<div v-click="1" class="interdits__marge">pastiche</div>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">ce que j'ai vu alors m'a glacée</span></div>
+<div v-click="1" class="interdits__marge">émotion annoncée</div>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">hurla violemment</span></div>
+<div v-click="1" class="interdits__marge">adverbe redondant</div>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">tout nom propre</span></div>
+<div v-click="1" class="interdits__marge">nom propre</div>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">toute tentative de contact</span></div>
+<div v-click="1" class="interdits__marge">contact</div>
+<div class="interdits__ligne"><span v-mark="{ at: 1, type: 'strike-through', color: '#b3141c', strokeWidth: 3 }">toute phrase qui résout le doute</span></div>
+<div v-click="1" class="interdits__marge">doute résolu</div>
 </div>
 
 <style>
-.interdits p { margin: 0 0 6px; font-size: var(--text-base); }
-.interdits .raye { text-decoration: line-through; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; color: var(--color-muted); }
-.interdits em { color: var(--color-muted); font-size: var(--text-sm); margin-left: 0.5em; }
+.artefact-slide .interdits__label { font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--text-sm); color: var(--color-accent); margin-bottom: var(--space-sm); }
+/* La page : feuille posée de biais, ombre pulp, filet de marge à droite. */
+.artefact-slide .interdits { display: grid; grid-template-columns: 1fr max-content; column-gap: var(--space-md); max-width: 50rem; padding: var(--space-sm) var(--space-md); background: color-mix(in srgb, var(--color-ink) 5%, transparent); box-shadow: var(--pulp-shadow); transform: rotate(-0.6deg); }
+.artefact-slide .interdits__ligne { font-size: var(--text-lg); line-height: 1.75; color: var(--color-ink); white-space: nowrap; }
+.artefact-slide .interdits__marge { border-left: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent); padding-left: var(--space-sm); display: flex; align-items: center; font-size: var(--text-base); white-space: nowrap; color: var(--color-accent); font-style: italic; }
 </style>
 
 <!--

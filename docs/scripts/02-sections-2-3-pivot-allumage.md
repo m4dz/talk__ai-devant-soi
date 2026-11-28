@@ -93,6 +93,16 @@ Et quand la lauréate du prix Akutagawa, l'équivalent japonais du Goncourt, ré
 
 Tricherie. Le mot est intéressant, venant de cette maison.
 
+[PROPOSITION fabrique-v2 — à valider par l'auteur.]
+
+[Clic : la seconde citation — Académie Goncourt, France Inter, 25 septembre 2026. Sourcée.]
+
+Deux ans plus tard, la maison ne réagit plus : elle tranche. Septembre dernier, un roman de la rentrée, prix du roman Fnac, présélectionné partout. L'Académie le retire de sa première sélection : des plagiats, et un livre qui est, je cite, « selon toute vraisemblance très largement le produit d'une intelligence artificielle ».
+
+[Temps.]
+
+Selon toute vraisemblance.
+
 [Ordre filage : sur les slides, la règle « rien ne sort de cette pièce » (l'entrée de la §4, script 04) tombe ENTRE cette réaction et le beat boîte-noire ci-dessous — Andrea → cadre → boîte-noire. Le mot « tricherie » est dit deux fois, volontairement.]
 
 Ce qui tourne derrière moi, là, maintenant : vous ne savez pas ce que c'est. Une boîte noire qui écrit de la fiction. Et une boîte noire qui écrit de la fiction, c'est exactement ce que l'Académie a en tête quand elle dit « tricherie ».
@@ -109,6 +119,7 @@ Mais d'abord, il faut que je vous parle d'Alexandre Dumas.
 
 - **Bloquant levé — dossier de sources (beat 1)** : Télérama n°3981, 29/04/2026, dossier « Le prochain prix Goncourt sera-t-il écrit par une IA ? » (Youness Bousenna) et « Malaise dans l'édition » (Valérie Lehoux). Pièces : citations Assouline (« Aucun d'entre nous n'est armé pour repérer une utilisation de ChatGPT, on n'est pas à l'abri de se faire piéger », crainte d'une « affaire Ajar 2.0 », un grand prix « désormais inévitable ») ; Académie « longtemps restée traumatisée » par le millésime 1975 ; clause d'originalité renforcée du groupe Madrigall (Gallimard, Flammarion, P.O.L, Minuit), Alban Cerisier : l'œuvre cédée « doit être produite par l'auteur, et non par une machine ». INTERDIT de dire « l'Académie annonce/refuse/interdit » : rien de tel n'existe. Afficher la source à l'écran (titre, numéro, date).
 - **Citation Andrea** : sourcée (franceinfo, janvier 2024, réaction au cas Rie Kudan, roman *Tokyo-to Dojo-to*, « environ 5% » de phrases générées, chiffre confirmé par Télérama). Garder la formulation indirecte du script ou citer le verbatim complet à l'écran.
+- **Affaire Orélien (fabrique-v2)** : *C'était ça ou mourir*, Thélyson Orélien (Boréal 9/03/2026, Grasset 19/08/2026), prix du roman Fnac 21/09/2026. Retrait de la première sélection Goncourt le 25/09/2026 (plagiats + « selon toute vraisemblance très largement le produit d'une intelligence artificielle »), prix Strasbourg Espoir retiré. Boréal 21/10 : « l'IA a bien été utilisée dans l'écriture du roman », pas de réimpression ; l'auteur concède l'IA pour la documentation historique, pas la rédaction. ~65 000 ex. au 1/10. **Verbatim de l'Académie à vérifier sur la source primaire** (France Inter 25/09/2026, Le Figaro 25/09/2026) — relevé via Wikipédia, sites d'origine non lus. Le propos reste ATTRIBUÉ à la maison et sourcé à l'écran ; mais la phrase « rien de tel n'existe » ci-dessus n'est plus vraie depuis ce retrait : à reprendre.
 - **Matériau Télérama en réserve pour les sections suivantes** : Le Tellier, « être un auteur signifiera-t-il, dorénavant, être un bon prompteur ? » (candidat pour ouverture ou retournement en section 6) ; *Le Littératron* de Robert Escarpit (1954), machine à écrire « le prochain prix Goncourt » (une ligne possible en station Racter) ; Mo Yan, Nobel 2012, avouant ChatGPT pour un discours.
 - **Placeholders section 3** : titre du roman, accroche d'univers, objectif narratif du chapitre. À remplir depuis la bible quand le chapitre de démo sera choisi.
 - **Le geste de lancement** : il doit être physique et visible, pas un alt-tab. Une commande tapée en direct, un bouton unique, quelque chose que la salle voit partir.
