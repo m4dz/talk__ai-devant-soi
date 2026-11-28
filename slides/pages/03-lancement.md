@@ -188,11 +188,9 @@ clicks: 1
 ---
 
 <!-- Réaction au cas Rie Kudan (prix Akutagawa) : ~5 % de phrases générées.
-     Au clic, l'Académie elle-même, sur le cas Orélien (2026). Propos ATTRIBUÉ
-     à la maison et sourcé à l'écran (spec « Aucune position d'Académie
-     affirmée »). VERBATIM À VÉRIFIER sur la source primaire (France Inter,
-     25/09/2026) : le fragment vient de l'article Wikipédia « C'était ça ou
-     mourir », les sites d'origine n'ont pas pu être lus. -->
+     Au clic, l'Académie elle-même, sur le cas Orélien (2026) : un ACTE daté,
+     cité dans ses mots et sourcé à l'écran (spec « Académie — des actes
+     datés, jamais une doctrine »). Verbatim confirmé par l'auteur. -->
 
 « Tromperie sur la marchandise. »<br>« Tricherie. »
 
