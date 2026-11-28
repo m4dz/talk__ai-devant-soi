@@ -85,8 +85,8 @@ La voix ne cède pas.
 
 | Entrée | Moment | Forme | Ancre | Mouvement |
 |---|---|---|---|---|
-| 1 | Après-midi | 2 phrases max, sans citation | aucune (1re entorse au rituel) | résolution : elle efface le jour (photos, playlist, plat) |
-| 2 | Nuit | ~300-400 mots, 3 beats bornés (relève / découverte / doute) | [CIT-2] posée par le code | contrariété → vertige → capitulation |
+| 1 | Après-midi | 2 phrases max, sans citation — écrite la veille : 6 brouillons, j'en choisis un | aucune (1re entorse au rituel) | résolution : elle efface le jour (photos, playlist, plat) |
+| 2 | Nuit | 300-400 mots, 3 beats bornés (relève / découverte / doute) — écrite ce soir | [CIT-2] et chute posées par le code | contrariété → vertige → capitulation |
 
 <style scoped>
 /* Corps remonté : flex-start + un offset haut, le tableau ne tombe plus en bas. */
@@ -103,9 +103,10 @@ La voix ne cède pas.
 </style>
 
 <!--
-**une vraie sortie de la fabrique : le plan du prochain chapitre, généré.**
+**le plan du prochain chapitre, tel que la fabrique le lit : découpé de mon brief, pas demandé au modèle.**
 
-- plan de scènes du chapitre 7, généré par la fabrique à partir de tout ce qui précède.
+- plan de scènes du chapitre 7 (spec du chapitre, `chapters/07-anniversaire/spec.yaml` + brief §3).
+- l'entrée 1 est écrite la veille (`factory prepare` : 6 brouillons, je choisis) ; ce soir la machine n'écrit que la nuit.
 - l'anniversaire qu'elle refuse de fêter : plus elle efface les traces, plus la maison le célèbre.
 
 ← la fabrique    → on lance
@@ -181,19 +182,37 @@ La machine va rédiger le chapitre.<br>On le découvrira ensemble, à la fin.
 layout: citation-sourcee
 author: Jean-Baptiste Andrea, lauréat du prix Goncourt
 reference: franceinfo — janvier 2024
+author2: Académie Goncourt, retrait de la première sélection 2026
+reference2: France Inter — 25 septembre 2026
+clicks: 1
 ---
 
-<!-- Réaction au cas Rie Kudan (prix Akutagawa) : ~5 % de phrases générées. -->
+<!-- Réaction au cas Rie Kudan (prix Akutagawa) : ~5 % de phrases générées.
+     Au clic, l'Académie elle-même, sur le cas Orélien (2026). Propos ATTRIBUÉ
+     à la maison et sourcé à l'écran (spec « Aucune position d'Académie
+     affirmée »). VERBATIM À VÉRIFIER sur la source primaire (France Inter,
+     25/09/2026) : le fragment vient de l'article Wikipédia « C'était ça ou
+     mourir », les sites d'origine n'ont pas pu être lus. -->
 
 « Tromperie sur la marchandise. »<br>« Tricherie. »
+
+::second::
+
+*C'était ça ou mourir* « est selon toute vraisemblance très largement le produit d'une intelligence artificielle ».
 
 <!--
 **un lauréat Goncourt tranche : « tromperie sur la marchandise. Tricherie. »**
 
 - réaction au cas Rie Kudan (prix Akutagawa) : ~5 % de phrases générées par IA, avouées.
 - Jean-Baptiste Andrea (franceinfo, janv. 2024).
+- [clic] septembre 2026 : *C'était ça ou mourir*, Thélyson Orélien (Boréal, puis Grasset). Prix du roman Fnac ; présélectionné Goncourt, Renaudot, Femina, Médicis.
+- 25 sept. : l'Académie le retire de sa première sélection (plagiats et, « selon toute vraisemblance », IA). Le prix Strasbourg Espoir lui est aussi retiré.
+- 21 oct. : Boréal, sur expertise, « l'IA a bien été utilisée dans l'écriture » ; ne réimprime pas. L'auteur concède l'IA « pour des recherches historiques », pas pour la rédaction.
+- ~65 000 exemplaires vendus ; les ventes ont monté pendant la polémique.
 
 ← on lance    → le cadre local
+
+⚠ les « recherches historiques » déléguées, c'est le geste de Maquet : le laisser affleurer, ne pas le dire.
 
 ⚠ « tricherie », venant de cette maison, est savoureux. (⟳ Maquet / Lish / le lecteur de Queneau : ces maisons ont couronné des fabriques.)
 -->
