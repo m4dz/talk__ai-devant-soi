@@ -1,6 +1,6 @@
 <!-- Citation SOURCÉE — la référence de publication est affichée à l'écran,
      jamais optionnelle : c'est la raison d'être de ce layout (rigueur
-     factuelle, cf. spec deck-content « Aucune position d'Académie affirmée »).
+     factuelle, cf. spec deck-content « Académie — des actes datés, jamais une doctrine »).
      Frontmatter : `author` (qui parle), `reference` (publication, n°, date).
      Le corps cité est en slot.
 

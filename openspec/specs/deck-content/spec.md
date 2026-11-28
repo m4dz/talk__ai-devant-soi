@@ -122,21 +122,29 @@ dans le style figé, et être embarquées (hors-ligne).
 - **WHEN** on affiche une slide argument
 - **THEN** elle ne porte aucune illustration, restant typographique
 
-### Requirement: Aucune position d'Académie affirmée
+### Requirement: Académie — des actes datés, jamais une doctrine
 
-Le deck NE SHALL JAMAIS affirmer que l'Académie Goncourt annonce, refuse,
-interdit ou réglemente quoi que ce soit au sujet de l'IA — aucune position
-officielle de ce type n'existe. Toute affirmation sur ce terrain SHALL être
-un propos **attribué à une personne nommée**, ou une **clause d'éditeur**,
-et SHALL afficher sa source à l'écran.
+Le deck NE SHALL JAMAIS prêter à l'Académie Goncourt une règle générale au
+sujet de l'IA (« l'Académie annonce, refuse, interdit, réglemente ») : aucune
+doctrine de ce type n'est publiée. Il PEUT faire état d'un **acte daté** de
+l'Académie sur un cas précis — le retrait de *C'était ça ou mourir*
+(Thélyson Orélien) de la première sélection 2026, le 25 septembre 2026 — en
+citant les mots de l'Académie, attribués à elle, source à l'écran. Toute autre
+affirmation sur ce terrain SHALL être un propos **attribué à une personne
+nommée**, ou une **clause d'éditeur**, et SHALL afficher sa source à l'écran.
 
-#### Scenario: Propos attribué et sourcé, jamais institutionnel
+#### Scenario: Propos attribué et sourcé
 
 - **WHEN** une slide traite de la position sur l'IA côté Goncourt ou
   édition
 - **THEN** elle attribue les propos à une personne ou une maison nommée et
-  affiche la source (publication, numéro, date), sans jamais présenter une
-  décision de l'Académie
+  affiche la source (publication, numéro, date)
+
+#### Scenario: Un acte cité, jamais généralisé
+
+- **WHEN** une slide montre le retrait du roman d'Orélien
+- **THEN** elle cite les mots de l'Académie, datés et sourcés, et n'en tire
+  jamais une règle (« l'Académie interdit l'IA »)
 
 ### Requirement: Section 2 — pivot argumentatif
 
