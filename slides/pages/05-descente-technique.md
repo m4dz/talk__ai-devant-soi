@@ -114,24 +114,26 @@ verdict: 'Lint de style ✓'
 <!-- GESTE 1 — MALLEY, l'artefact. DIPTYQUE-GRILLE : les deux extraits empilés
      à gauche (auteur au-dessus, machine en dessous), la grille de lint tout au
      vert à droite. La même grille valide les deux — un seul est vivant. Auteur =
-     style-auteur.md:134 (Étalon 2). Machine = fabrique actuelle, run R1
-     20261125-233650-ch07-anniversaire (entrée 2, verbatim). Grille = les 6
-     contrôles mécaniques AUTO de `factory eval grid` (grid.analyze), passés sur
-     ce chapitre et sur les 4 autres de R1 / correctifs du 27/11 : 6/6 ✓. -->
+     style-auteur.md:130-134 (Étalon 2, l'accumulation des traces, ADR-0034).
+     Machine = fabrique finale (78773ec), run R2-quinquies
+     20261129-153639-ch07-anniversaire, sur la prep de scène — pas le repli
+     (entrée 2, verbatim). Grille = les 6 contrôles mécaniques AUTO de
+     `factory eval grid` (lint.analyze), passés sur les deux extraits : 6/6 ✓. -->
 
 ::auteur::
 
-> Je me suis assise dans la cuisine et j'ai repris les faits dans l'ordre,
-> calmement, méthodiquement, le café de sept heures, le départ de sept heures
-> quarante, la réunion, le déjeuner, le retour par la départementale, le
-> garage, la porte de la buanderie, et à chaque étape je me suis revue avec une
-> netteté parfaite, sauf une, une seule, un trou de quelques secondes.
+> La coupelle est à sa place, sur le meuble de l'entrée. Le trousseau est
+> dedans, la clé de la cave tournée vers le mur, comme si on l'avait posé sans
+> bruit. Il y a une trace de doigt sur le laiton, à peine sèche. Le verrou de la
+> buanderie est poussé, comme si quelqu'un avait voulu que je ne passe plus par
+> là. Ou bien c'est moi qui l'ai poussé, ce soir, et ce sont mes doigts sur le
+> laiton.
 
 ::machine::
 
-> Les couverts sont là, alignés sur l’égouttoir. Deux cuillères en inox,
-> immobiles. L’une contre l’autre, tournées vers la lumière. Pas de marques,
-> pas de traces.
+> Je vérifie : la cuisine est restée telle qu’elle était. Pas de traces de
+> vaisselle sale dans l’égouttoir, pas de tache sur le comptoir. Le carrelage
+> est sec, l’air immobile.
 
 ::grille::
 
@@ -147,7 +149,7 @@ verdict: 'Lint de style ✓'
 <!--
 **deux textes, la même scène : la grille les valide tous les deux. Un seul est vivant.**
 
-- gauche = un humain : l'accumulation qui monte, le « sauf une, une seule ».
+- gauche = un humain : les traces, le « comme si », puis le doute retourné contre elle.
 - droite = la machine : correct, propre, sans visage (n'importe qui = personne).
 - la grille compte, elle ne lit pas.
 
@@ -226,7 +228,7 @@ class: artefact-slide pulp-bg
 <p class="maquet__label">Bible/ écrite main</p>
 <pre>
 fiche-judith.md                    ████████████  200
-style-auteur.md                    █████████     152
+style-auteur.md                    █████████     150
 scenes/_scene-test-style.md        █████          87
 surface/objets.md                  █████          78
 surface/verite-de-surface.md       █████          76
@@ -239,7 +241,7 @@ profond/ <span class="maquet__note">— hors index</span>
   mouvements-chapitres.md          ██             35
   fiche-therapeute.md              ██             35
 </pre>
-<p class="maquet__total">12 fichiers · 1131 lignes</p>
+<p class="maquet__total">12 fichiers · 1129 lignes</p>
 </div>
 
 <div class="maquet__zoom">
@@ -270,7 +272,7 @@ profond/ <span class="maquet__note">— hors index</span>
 </style>
 
 <!--
-**ma matière : 1131 lignes documentées à la main, avant que la machine n'écrive un mot.**
+**ma matière : 1129 lignes documentées à la main, avant que la machine n'écrive un mot.**
 
 - 12 fichiers : personnages, lieux, objets, chronologie…
 - zoom : le lexique du métier de correctrice — documenté (pas inventé : la correction est un vrai métier).
@@ -324,7 +326,8 @@ clicks: 1
      plan, choisir un brouillon), et la reprise du run de scène juste après
      VALIDER (« la veille | ce soir »). Les deux preflights sont masqués.
      Correspondances : MATIÈRE = narrative_state (+ bible en RAG) ; VALIDER =
-     leader ; CHOISIR = prep_pick (la veille seulement) ; ÉLAGUER = assemble ;
+     leader ; CHOISIR = prep_pick (la veille seulement) ; ACCUMULER =
+     accumulate, éteint depuis ADR-0034 (grisé, « retiré ») ; ÉLAGUER = assemble ;
      GESTES = place_gestures ; VOIX = render (TTS).
      Chaque poste né d'une leçon porte la vignette de sa figure : Maquet sur
      MATIÈRE, Queneau sur ÉCRIRE, Malley sur les contrôles (CORRIGER,
@@ -355,7 +358,7 @@ clicks: 1
   <g class="dag__node"><rect x="150" y="150" width="112" height="44" rx="6"/><text x="206" y="177">PLAN</text></g>
   <g class="dag__node dag__node--stop"><rect x="290" y="150" width="112" height="44" rx="6"/><text x="346" y="177">✋ VALIDER</text></g>
   <g class="dag__node"><rect x="450" y="150" width="112" height="44" rx="6"/><text x="506" y="170">ÉCRIRE</text><text x="506" y="186" class="dag__sub">N tirages</text></g>
-  <g class="dag__node"><rect x="600" y="150" width="112" height="44" rx="6"/><text x="656" y="177">ACCUMULER</text></g>
+  <g class="dag__node dag__node--off"><rect x="600" y="150" width="112" height="44" rx="6"/><text x="656" y="170">ACCUMULER</text><text x="656" y="186" class="dag__sub">retiré</text></g>
   <g class="dag__node"><rect x="740" y="150" width="112" height="44" rx="6"/><text x="796" y="177">GLISSER</text></g>
 
   <!-- détour de la veille : je choisis un des brouillons -->
@@ -411,6 +414,9 @@ g.add_conditional_edges("drift", route_after_write, ["write", "review"])
 .artefact-slide .dag__node text { font-family: var(--font-body); font-size: 15px; text-anchor: middle; fill: var(--color-ink); }
 .artefact-slide .dag__node--stop rect { stroke-dasharray: 5 3; }
 .artefact-slide .dag__node .dag__sub { font-size: 11px; fill: var(--color-muted); }
+/* Poste éteint (ADR-0034) : le graphe y passe encore, il ne fait plus rien. */
+.artefact-slide .dag__node--off rect { fill: none; stroke: var(--color-muted); stroke-dasharray: 2 4; }
+.artefact-slide .dag__node--off text { fill: var(--color-muted); }
 .artefact-slide .dag__edge { fill: none; stroke: var(--color-ink); stroke-width: 2; }
 .artefact-slide .dag__edge--veille { stroke-dasharray: 5 3; }
 .artefact-slide .dag__cut { stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
@@ -433,6 +439,7 @@ g.add_conditional_edges("drift", route_after_write, ["write", "review"])
 - un atelier avec des postes : matière → plan → écrire → relire → corriger → élaguer → gestes → voix.
 - la boucle rouge : une entrée après l'autre, ça recommence tout seul.
 - les ✋ : là où la machine m'attend. La veille, je valide le plan et je choisis un brouillon ; ce soir, elle reprend seule après moi.
+- ACCUMULER, grisé : la phrase d'accumulation, je l'ai retirée — la machine ne la tenait pas ; la tension passe dans les traces.
 - les vignettes : Maquet sur la matière, Queneau sur l'écriture, Malley sur les contrôles (la grille ne lit pas), Gary/Ajar sur la voix.
 - une seule ligne de code fait la boucle.
 - [clic] et celui-là, je ne vous l'ai pas encore présenté. (Lish, sur RELIRE.)
@@ -479,7 +486,7 @@ clicks: 1
 ---
 
 <!-- GESTE 4 — CARVER, l'artefact. Une PAGE DE CORRECTION : 8 des 14 interdits
-     de style-auteur.md:103-120 (fiche actuelle), dont les deux que la spec du
+     de style-auteur.md:101-118 (fiche actuelle), dont les deux que la spec du
      ch. 7 tient en véto (nom propre, tentative de contact). La page arrive
      propre ; au clic, le crayon de Lish passe : rayure à main levée (v-mark),
      et dans la marge le motif, comme une correctrice.

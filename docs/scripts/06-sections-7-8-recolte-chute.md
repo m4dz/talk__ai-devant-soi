@@ -36,7 +36,7 @@ On va le lire à voix haute.
 
 [Le point de couture est défini dans le texte généré par le marqueur de bascule, posé après la deuxième phrase. Au marqueur : déclencher l'audio d'un geste invisible, enchaîner une phrase avec la voix clonée, puis s'écarter du micro pendant qu'elle continue. Ne pas la regarder. Regarder la salle.]
 
-[La voix continue seule, **2'45** — elle va jusqu'au bout de l'extrait rendu, ce n'est plus un fragment qu'on coupe. Rester immobile, face à la salle. Le texte défile toujours. Laisser le temps du soupçon, puis de la certitude, se propager dans les rangs, et laisser passer le moment où la salle cesse de guetter la voix pour écouter l'histoire.]
+[La voix continue seule, **1'50** — elle va jusqu'au bout de l'extrait rendu, ce n'est plus un fragment qu'on coupe. Rester immobile, face à la salle. Le texte défile toujours. Laisser le temps du soupçon, puis de la certitude, se propager dans les rangs, et laisser passer le moment où la salle cesse de guetter la voix pour écouter l'histoire.]
 
 [La lecture s'arrête d'elle-même à la fin de l'extrait. Filet, si le temps manque : avancer d'une slide coupe l'audio — à faire en fin de phrase, sans fondu.]
 
