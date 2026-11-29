@@ -348,8 +348,9 @@ Principes d'implémentation :
   texte**, pas au moment de la slide de récolte : la 1.7B est lente sur la
   narration longue, on ne fait pas attendre la salle. Le deck récupère
   un fichier audio prêt (ou un flux) au moment de la lecture.
-- **La lecture clonée est bornée à 2'45** (`AUDIO_SECONDES=165` côté
-  machine, ≈ 522 mots au débit mesuré de **190 mots/min**) : le chapitre
+- **La lecture clonée est bornée à ~1'50** (`AUDIO_SECONDS=110` côté
+  machine, ≈ 407 mots au débit mesuré de **222 mots/min**, ADR-0033 de la
+  fabrique, 2026-11-29 ; avant : 2'45 à 190 puis 177 mots/min) : le chapitre
   entier ferait 12,6 min d'écoute, injouable dans une keynote de cinquante.
   La borne se règle **en secondes, jamais en mots** — une durée demandée en
   mots se traduit de travers dès que le débit du clone bouge.
