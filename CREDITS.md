@@ -27,18 +27,17 @@ auto-hébergé (aucun CDN au runtime).
 - **Usage** : corps de texte, conçue pour une lisibilité maximale
   (utile en projection).
 
-## Fixtures (provisoires)
+## Chapitre de secours
 
-### Chapitre de démonstration — `public/fallback/chapitre.{md,wav}`
+### `public/fallback/chapitre.{md,wav}` et `plan.md`
 
-- **Texte** : extrait de *Le Horla* (Guy de Maupassant, domaine public).
-  Contient le marqueur `<!-- BASCULE -->` après la 1ʳᵉ phrase (point de
-  relais voix speaker → voix clonée).
-- **Audio** : synthèse voix clonée (pipeline TTS local du projet), WAV
-  24 kHz mono.
-- **Statut** : **fixtures provisoires** pour le mode mock (jalon 3B).
-  Remplacées par le vrai chapitre de secours + audio au jalon 4 / TTS.
-- **Source** : copiées depuis `~/Sources/m4dz/ia-devant-soi/TTS/test.{md,wav}`.
+- **Texte** : chapitre 7 généré par la fabrique (répétition R2-quinquies,
+  run `20261129-154313`, modèle Ministral 3 14B en local), choisi par
+  l'auteur. Contient les marqueurs `<!-- BASCULE -->` (relais voix speaker →
+  voix clonée) et `<!-- FIN AUDIO -->`.
+- **Audio** : voix clonée de l'entrée 2 (pipeline TTS local du projet), WAV
+  24 kHz mono, 102 s.
+- **Plan** : le plan préparé de la veille (prep `20261129-152240`).
 
 ## Illustrations
 
