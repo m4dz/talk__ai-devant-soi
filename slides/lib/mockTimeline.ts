@@ -44,7 +44,7 @@ export const TIMELINE_NOMINAL: Snapshot[] = [
   { phase: 'generating', label: 'Pose des gestes', detail: '4 entrée(s)', notes: [] },
   { phase: 'generating', label: 'Cohérence par faits', detail: '(Qwen)', notes: ['chapitre prêt'] },
   { phase: 'tts', label: 'Restitution', detail: 'segment 2/3', notes: ['chapitre prêt'] },
-  { phase: 'ready', label: 'Restitution', detail: 'segment 3/3', notes: ['chapitre prêt', 'lecture prête : 165 s restituées en 105 s (×1.57)'] },
+  { phase: 'ready', label: 'Restitution', detail: 'segment 3/3', notes: ['chapitre prêt', 'lecture prête : 110 s restituées en 70 s (×1.57)'] },
 ]
 
 // Échec de préflight : la machine émet un unique snapshot terminal `error`.
