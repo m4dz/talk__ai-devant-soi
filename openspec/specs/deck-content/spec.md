@@ -588,8 +588,13 @@ valide tous les deux, un seul est vivant.*
 
 Les deux extraits comparés SHALL être **empilés** (l'un au-dessus de l'autre)
 et la grille SHALL occuper une colonne à part, de sorte que la grille soit
-visible en même temps que les deux textes. Les **verbatims** des deux extraits
-(figés à la refonte de l'arc en cinq gestes) NE SHALL PAS changer. La grille
+visible en même temps que les deux textes. Les deux extraits SHALL être des
+**verbatims** : l'extrait auteur, un **étalon de la fiche de style en
+vigueur** ; l'extrait machine, un passage d'un **run de la fabrique en
+vigueur** — jamais le chapitre de repli, que la salle peut entendre plus tard.
+Les deux SHALL passer la grille affichée, et SHALL être remplacés quand la
+fiche ou la fabrique change : un extrait qui n'existe plus dans la source
+n'est plus une pièce à conviction. La grille
 SHALL rester **compréhensible sans le contexte du roman** : ses lignes sont des
 règles de style génériques (lexique pastiche, tic d'IA, ponctuation, incise,
 élision, temps verbal).
@@ -606,4 +611,11 @@ règles de style génériques (lexique pastiche, tic d'IA, ponctuation, incise,
 - **THEN** l'extrait auteur et l'extrait machine sont empilés dans une même
   colonne et la grille occupe une colonne distincte, les trois étant lisibles
   ensemble
+
+#### Scenario: Les extraits suivent la fabrique
+
+- **WHEN** la fiche de style ou la fabrique change avant une scène
+- **THEN** l'extrait auteur se retrouve tel quel parmi les étalons de la fiche
+  en vigueur, l'extrait machine dans un run de la fabrique en vigueur autre
+  que le repli, et les contrôles de la grille passent sur les deux
 

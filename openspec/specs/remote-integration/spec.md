@@ -56,7 +56,8 @@ que l'audio couvre — la portion lue à voix haute par le speaker est
 affichée mais n'est pas sonorisée, et NE SHALL PAS être comptée dans le
 mapping temps → défilement.
 
-La portion sonorisée SHALL durer **2 min 30 à 3 min** — calée à 2 min 45 —
+La portion sonorisée SHALL durer **1 min 40 à 2 min** — calée à ~1 min 50,
+borne de la fabrique (ADR-0033) —
 et SHALL être jouée **intégralement** : le deck n'interrompt pas l'audio de
 lui-même. Cette borne SHALL être exprimée en **durée**, jamais en nombre de
 mots : le débit de la voix clonée détermine la conversion et une consigne en

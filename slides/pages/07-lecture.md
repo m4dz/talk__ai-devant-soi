@@ -64,7 +64,7 @@ clicks: 1
 
 - lire les 2 premières phrases pour de vrai, jusqu'au marqueur de bascule.
 - au marqueur : « next » invisible → l'audio cloné enchaîne ; s'écarter du micro 2-3 s APRÈS le début.
-- la voix continue seule (~2'45), va au bout. Rester immobile, face salle. Le texte défile.
+- la voix continue seule (~1'50), va au bout. Rester immobile, face salle. Le texte défile.
 
 ← ce que la fabrique a produit    → la chute
 
